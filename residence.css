@@ -55,7 +55,10 @@ a { color: var(--blue); text-underline-offset: .18em; }
 .agreement h1 { margin: .3rem 0 0; font-size: clamp(1.6rem, 4vw, 2.65rem); text-wrap: balance; }
 .agreement-actions { display: flex; align-items: center; gap: .6rem 1.25rem; flex-wrap: wrap; margin-top: 1rem; }
 .agreement-actions .button { min-height: 44px; }
+.agreement-actions .button-secondary { background: white; color: var(--blue); }
+.agreement-actions .button:disabled { opacity: .65; cursor: wait; }
 .agreement-help { font-size: .875rem; margin: .65rem 0 0; }
+#download-status:empty { margin: 0; }
 .agreement > section { margin-top: 1.5rem; }
 .agreement h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
 .agreement section p { margin: 0 0 .75rem; }
@@ -98,7 +101,7 @@ legend { font-weight: 700; }
     .screen-only { display: none !important; }
     h2, h3 { break-after: avoid; }
     fieldset, .callout { break-inside: avoid; }
-    .agreement { max-width: none; font: 10.5pt/1.2 system-ui, sans-serif; }
+    .agreement { max-width: none; font: 10.5pt/1.17 system-ui, sans-serif; }
     .agreement-header { padding-bottom: 3mm; }
     .agreement-title { gap: 3mm; align-items: center; }
     .agreement-title .brand { width: 12mm; height: 12mm; }
@@ -106,7 +109,7 @@ legend { font-weight: 700; }
     .agreement h1 { font-size: 19pt; text-wrap: initial; margin: 1mm 0 0; }
     .agreement > section { margin-top: 3mm; }
     .agreement h2 { font-size: 12pt; margin-bottom: 1mm; }
-    .agreement section p { margin-bottom: 1.2mm; orphans: 2; widows: 2; }
+    .agreement section p { margin-bottom: 1mm; orphans: 2; widows: 2; }
     .agreement a { color: black; }
     .agreement-fields { gap: 2mm 4mm; }
     .agreement-print-break { break-before: page; }
