@@ -63,6 +63,8 @@ a { color: var(--blue); text-underline-offset: .18em; }
 .agreement-fields .full-width { grid-column: 1 / -1; }
 .agreement label { display: block; min-width: 0; font-weight: 600; }
 .agreement .signatures label + label { margin-top: .65rem; }
+.agreement-bank { margin-top: 1rem; }
+.agreement-bank-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1rem; }
 .agreement input {
     display: block;
     box-sizing: border-box;
@@ -86,35 +88,39 @@ legend { font-weight: 700; }
     .agreement h1 { text-wrap: initial; }
     .agreement-actions { align-items: stretch; flex-direction: column; }
     .agreement-actions a { padding: .5rem 0; }
-    .agreement-fields, .agreement .signatures { grid-template-columns: minmax(0, 1fr); }
+    .agreement-fields, .agreement .signatures, .agreement-bank-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {
-    @page { size: A4; margin: 15mm; }
+    @page { size: A4; margin: 12mm 13mm; }
     body { background: white; color: black; font-size: 10.5pt; }
     .sheet { width: auto; margin: 0; border: 0; padding: 0; }
     .screen-only { display: none !important; }
     h2, h3 { break-after: avoid; }
     fieldset, .callout { break-inside: avoid; }
-    .agreement { max-width: none; font: 10.5pt/1.35 system-ui, sans-serif; }
+    .agreement { max-width: none; font: 10.5pt/1.2 system-ui, sans-serif; }
     .agreement-header { padding-bottom: 3mm; }
     .agreement-title { gap: 3mm; align-items: center; }
     .agreement-title .brand { width: 12mm; height: 12mm; }
     .agreement-title .eyebrow { color: black; font-size: 9pt; }
     .agreement h1 { font-size: 19pt; text-wrap: initial; margin: 1mm 0 0; }
-    .agreement > section { margin-top: 3.5mm; }
-    .agreement h2 { font-size: 12pt; margin-bottom: 1.5mm; }
-    .agreement section p { margin-bottom: 2mm; orphans: 2; widows: 2; }
+    .agreement > section { margin-top: 3mm; }
+    .agreement h2 { font-size: 12pt; margin-bottom: 1mm; }
+    .agreement section p { margin-bottom: 1.2mm; orphans: 2; widows: 2; }
     .agreement a { color: black; }
     .agreement-fields { gap: 2mm 4mm; }
+    .agreement-print-break { break-before: page; }
     .agreement-signoff, .agreement label { break-inside: avoid; }
     .signatures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
-    .signatures fieldset { padding: 2.5mm 3mm 3mm; }
-    .agreement .signatures label + label { margin-top: 2mm; }
+    .signatures fieldset, .agreement-bank { padding: 1.5mm 3mm 2mm; }
+    .agreement-bank { margin-top: 2mm; }
+    .agreement-bank-fields { gap: 3mm; }
+    .agreement .signatures label { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; column-gap: 2mm; }
+    .agreement .signatures label + label { margin-top: 1mm; }
     .agreement input, .agreement .print-value {
         box-sizing: border-box;
         margin-top: .5mm;
-        min-height: 5.5mm;
+        min-height: 4.5mm;
         padding: 0 .5mm .5mm;
         border: 0;
         border-bottom: 1px solid #666;
